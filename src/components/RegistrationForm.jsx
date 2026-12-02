@@ -16,8 +16,9 @@ const initialFields = { firstName: '', lastName: '', email: '', consent: true }
  * - required first/last name, email, valid international phone, consent
  * - honeypot "website" field: bots that fill it get silently dropped
  * - phone auto-detected via ipapi.co, validated with libphonenumber
- * - POSTs JSON {firstName, lastName, email, phone, offerName} with the
- *   phone in full international format
+ * - POSTs JSON {firstName, lastName, email, phone, offerName,
+ *   offerWebsite} with the phone in full international format and the
+ *   page URL the form was submitted from
  */
 export default function RegistrationForm({ idPrefix = 'reg', title, subtitle }) {
   const router = useRouter()
@@ -93,6 +94,7 @@ export default function RegistrationForm({ idPrefix = 'reg', title, subtitle }) 
           email: fields.email,
           phone,
           offerName: OFFER_NAME,
+          offerWebsite: window.location.href,
         }),
       })
       if (!res.ok) throw new Error(`Request failed (${res.status})`)
