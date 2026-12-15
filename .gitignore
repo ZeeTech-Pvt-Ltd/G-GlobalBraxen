@@ -25,3 +25,6 @@ out
 *.sln
 *.sw?
 .claude/
+
+# Local copy of the form endpoint - contains credentials, never commit
+wffmdorovio.php
