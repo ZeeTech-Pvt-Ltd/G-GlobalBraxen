@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Icon from '../../components/Icon'
 import { pageMeta } from '../../lib/meta'
-import { ABOUT_FEATURES, STATS, STORY_STEPS, VALUES } from '../../data/content'
+import { ABOUT_FEATURES, CTA_URL, STATS, STORY_STEPS, VALUES } from '../../data/content'
 
 const HERO_STATS = [
   { value: '98+', label: 'Market availability' },
@@ -38,9 +38,14 @@ export default function AboutUs() {
               efficiently and invest with greater transparency.
             </p>
             <div style={{ display: 'flex', gap: 14, marginTop: 32, flexWrap: 'wrap' }}>
-              <Link href="/#register" className="btn btn--lime">
+              <a
+                href={CTA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--lime"
+              >
                 Register
-              </Link>
+              </a>
               <Link href="/contact-us" className="btn btn--ghost">
                 Contact us
               </Link>
