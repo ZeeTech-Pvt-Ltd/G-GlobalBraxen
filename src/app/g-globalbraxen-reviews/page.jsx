@@ -3,7 +3,7 @@ import ReviewsBand from '../../sections/ReviewsBand'
 import Testimonials from '../../sections/Testimonials'
 import FinalCta from '../../sections/FinalCta'
 import { pageMeta } from '../../lib/meta'
-import { BRAND, RATING, RATING_BREAKDOWN, REVIEW_CARDS, SITE_URL } from '../../data/content'
+import { BRAND, RATING, RATING_BREAKDOWN, SITE_URL } from '../../data/content'
 
 export const metadata = pageMeta(
   `${BRAND} Reviews - Ratings & Member Feedback`,
@@ -96,52 +96,6 @@ export default function Reviews() {
 
       {/* Trust band with verified quotes */}
       <ReviewsBand />
-
-      {/* Member review cards */}
-      <section className="section">
-        <div className="container">
-          <div className="section-head" data-reveal>
-            <span className="eyebrow">Member reviews</span>
-            <h2>What our members are saying</h2>
-            <p>Detailed feedback from verified G-GlobalBraxen members.</p>
-          </div>
-
-          <div className="reviews-grid" data-reveal-grid>
-            {REVIEW_CARDS.map(({ name, location, photo, stars, title, text, date }) => (
-              <article className="review-card" data-reveal key={name}>
-                <div className="review-card__head">
-                  <span className="testimonial__stars" aria-label={`${stars} star rating`}>
-                    {[1, 2, 3, 4, 5].map((i) => (
-                      <Icon key={i} name="star" size={16} filled={i <= stars} />
-                    ))}
-                  </span>
-                  <span className="testimonial__badge">
-                    <Icon name="check" size={13} strokeWidth={2.5} />
-                    Verified
-                  </span>
-                </div>
-
-                <h3 className="review-card__title">{title}</h3>
-                <p className="review-card__text">“{text}”</p>
-
-                <div className="review-card__meta">
-                  <img
-                    className="testimonial__avatar"
-                    src={photo}
-                    alt={`${name} - verified member`}
-                    loading="lazy"
-                  />
-                  <div>
-                    <div className="testimonial__name">{name}</div>
-                    <div className="testimonial__loc">{location}, Australia</div>
-                  </div>
-                  <span className="review-card__date">{date}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Carousel of member stories */}
       <Testimonials />
