@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import 'intl-tel-input/styles'
 import Icon from './Icon'
-import { FORM_ENDPOINT, OFFER_NAME } from '../data/content'
+import { FORM_ENDPOINT, OFFER_NAME, SITE_URL } from '../data/content'
 
 const STATUS = { idle: 'idle', loading: 'loading', success: 'success', error: 'error' }
 
@@ -16,9 +16,9 @@ const initialFields = { firstName: '', lastName: '', email: '', consent: true }
  * - required first/last name, email, valid international phone, consent
  * - honeypot "website" field: bots that fill it get silently dropped
  * - phone auto-detected via ipapi.co, validated with libphonenumber
- * - POSTs JSON {firstName, lastName, email, phone, offerName,
- *   offerWebsite} with the phone in full international format and the
- *   page URL the form was submitted from
+ * - POSTs JSON {email, firstName, lastName, phone, offerName,
+ *   custom1: site URL, custom2: page URL, custom3: 'a'} with the phone
+ *   in full international format
  */
 export default function RegistrationForm({ idPrefix = 'reg', title, subtitle }) {
   const router = useRouter()
@@ -89,12 +89,14 @@ export default function RegistrationForm({ idPrefix = 'reg', title, subtitle }) 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          email: fields.email,
           firstName: fields.firstName,
           lastName: fields.lastName,
-          email: fields.email,
           phone,
           offerName: OFFER_NAME,
-          offerWebsite: window.location.href,
+          custom1: SITE_URL,
+          custom2: window.location.href,
+          custom3: 'a',
         }),
       })
       if (!res.ok) throw new Error(`Request failed (${res.status})`)
