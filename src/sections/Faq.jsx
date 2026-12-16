@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import FaqList from '../components/FaqList'
-import { FAQS } from '../data/content'
+import { CTA_URL, FAQS } from '../data/content'
 
 export default function Faq() {
   return (
@@ -18,9 +18,14 @@ export default function Faq() {
           <Link href="/faqs" className="btn btn--outline">
             Visit all FAQs
           </Link>
-          <Link href="/contact-us" className="btn btn--lime">
+          <a
+            href={CTA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--lime"
+          >
             Contact Us
-          </Link>
+          </a>
         </div>
       </div>
     </section>

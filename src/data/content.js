@@ -12,6 +12,9 @@ export const CONTACT_EMAIL = 'support@g-globalbraxen.net'
 export const FORM_ENDPOINT = 'https://meridianc-au.com/webactive-gb.php'
 export const OFFER_NAME = 'G-GlobalBraxen-Site'
 
+// Outbound offer link for selected CTA buttons.
+export const CTA_URL = 'https://vectorai360.com/'
+
 // Header menu. `to` renders a router link, `href` a home-page anchor.
 export const NAV_LINKS = [
   { label: 'Home', to: '/' },
