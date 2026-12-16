@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { CTA_URL } from '../data/content'
 
 // Mirrors the live site's ROI calculator (g-globalbraxen.com/assets/js/calc.js):
 // profit = ceil(amount x (1 + rate)^days), rate = 5% daily compound.
@@ -92,12 +91,7 @@ export default function RoiCalculator() {
             <p className="roi-calc__result-label">Your Profit</p>
             <div className="roi-calc__result-value">{formatUsd(profit)}</div>
             {showCta && (
-              <a
-                className="btn btn--lime btn--block"
-                href={CTA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a className="btn btn--lime btn--block" href="#register">
                 Start with {formatUsd(clamped)}
               </a>
             )}

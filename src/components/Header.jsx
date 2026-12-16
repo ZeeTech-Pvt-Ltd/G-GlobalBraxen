@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import Logo from './Logo'
-import { CTA_URL, NAV_LINKS } from '../data/content'
+import { NAV_LINKS } from '../data/content'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -45,15 +45,9 @@ export default function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <a
-            className="btn btn--lime"
-            href={CTA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-          >
+          <Link className="btn btn--lime" href="/register" onClick={() => setOpen(false)}>
             Register
-          </a>
+          </Link>
           <button
             className="menu-toggle"
             type="button"
